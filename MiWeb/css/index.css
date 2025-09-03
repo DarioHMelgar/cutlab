@@ -1,0 +1,1170 @@
+/* =========================================================
+   RESET & GLOBAL VARIABLES
+   - Normaliza márgenes/padding y define variables reutilizables
+   ========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+  /* Altura de la navbar (ajustable) */
+  --nav-h: 110px;
+}
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: #1e1e1e;
+  color: #fff;
+  scroll-behavior: smooth;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================================================
+   NAVBAR
+   - Barra superior, logo en línea y menú centrado
+   ========================================================= */
+.navbar {
+  display: flex;
+  align-items: center;
+  height: var(--nav-h);      /* altura consistente */
+  padding: 0 2em;            /* sólo padding horizontal */
+  background-color: #111;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  position: relative;        /* referencia para centrar .nav-links */
+}
+
+/* ---------------------------------------------------------
+   LOGO (dentro de la navbar)
+   - Mantiene proporción y límite de altura
+   --------------------------------------------------------- */
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.5em;
+  flex-shrink: 0;
+  z-index: 2;                /* sobre .nav-links si hubiera solape */
+}
+.logo img {
+  display: block;
+  max-height: calc(var(--nav-h) - 1px);
+  width: auto;
+  height: 180px;
+  object-fit: contain;
+}
+
+/* ---------------------------------------------------------
+   LOGO FLOTANTE (esquina sup. izquierda)
+   - Aparece con scroll, queda fijo por encima de todo
+   --------------------------------------------------------- */
+.logo-fab {
+  position: fixed;
+  top: 10px;
+  left: 15px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #1111111b;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  z-index: 2500;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease, visibility 0.25s ease;
+  opacity: 0;
+  visibility: hidden; /* oculto por defecto */
+}
+.logo-fab img {
+  max-width: 120%;
+  max-height: 120%;
+  object-fit: contain;
+}
+.logo-fab.show {
+  opacity: 0.95;
+  visibility: visible;
+}
+.logo-fab:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.45);
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------
+   MENÚ (nav-links)
+   - Centrado absoluto en la barra
+   --------------------------------------------------------- */
+.nav-links {
+  display: flex;
+  gap: 2em;
+  list-style: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.nav-links a {
+  font-weight: bold;
+  transition: color 0.3s;
+}
+.nav-links a:hover {
+  color: #ff914d;
+}
+
+/* =========================================================
+   SECCIONES BASE
+   - Padding general y estilos comunes
+   ========================================================= */
+.section {
+  padding: 100px 40px;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------
+   HERO
+   - Título con degradado
+   --------------------------------------------------------- */
+.hero h1 {
+  font-size: 3em;
+  background: linear-gradient(to right, #e4bfa8, #ff7f11);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ---------------------------------------------------------
+   CTA (botones principales)
+   --------------------------------------------------------- */
+.cta {
+  background: linear-gradient(to right, #ff7f11, #ffad61);
+  border: none;
+  padding: 1em 2em;
+  font-weight: bold;
+  font-size: 1em;
+  color: #fff;
+  border-radius: 50px;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.cta:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(255, 125, 0, 0.3);
+}
+
+/* =========================================================
+   CARDS (Servicios / Planes)
+   - Grilla responsiva y efecto hover
+   ========================================================= */
+.cards,
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2em;
+  margin-top: 2em;
+  grid-column:span 12;
+  position:relative;
+  background:#1f1f20;
+  color:#fff;
+  border-radius:16px;
+  padding:26px 22px;
+  text-align:left;
+  box-shadow:0 10px 28px rgba(0,0,0,.25);
+  border:1px solid rgba(255,255,255,.06);
+  transition: transform .35s ease, box-shadow .35s ease;
+  will-change: transform;
+/*  display:flex; flex-direction:column; gap:8px;*/
+}
+.card,
+.plan-card {
+  background-color: #2a2a2a;
+  border-radius: 15px;
+  padding: 2em;
+  box-shadow: 2px 2px 2px rgba(86, 42, 3, 0.493);
+  transition: transform 0.3s ease;
+}
+.titulo-car{
+  margin-bottom: 12px;
+}
+.foto-car{
+  width: 50px;
+  height: 50px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  box-shadow:1px 2px 6px #4101014b;
+}
+.card:hover,
+.plan-card:hover {
+  transform: translateY(-10px);
+}
+.card h3,
+.plan-card h3 {
+  margin-bottom: 1em;
+}
+.card-btn {
+  margin-top: 1em;
+  padding: 0.8em 1.5em;
+  background: linear-gradient(to right, #ff7f11, #ffad61);
+  border: none;
+  color: #fff;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.3s ease;
+}
+.card-btn:hover {
+  transform: scale(1.05);
+}
+
+/* =========================================================
+   VIDEO GALLERY
+   - Tres por fila (según espacio) y estilo de player
+   ========================================================= */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5em;
+  margin-top: 2em;
+}
+.video-card iframe,
+.video-card video {
+  width: 100%;
+  height: 200px; /* altura ajustable */
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+  object-fit: cover;
+}
+
+/* =========================================================
+   FORMULARIO DE CONTACTO
+   - Layout de inputs y textarea
+   ========================================================= */
+form {
+  max-width: 600px;
+  margin: auto;
+  display: grid;
+  gap: 1em;
+}
+form input,
+form select,
+form textarea {
+  padding: 1em;
+  border-radius: 8px;
+  border: none;
+  background-color: #111;
+  color: #fff;
+}
+textarea {
+  height: 150px;
+  resize: none;
+}
+
+/* =========================================================
+   PRICING (Precios y planes)
+   - Toggle mensual/anual y tarjetas de precios
+   ========================================================= */
+   .section.pricing{
+  padding: clamp(48px, 6vw, 72px) 24px; /* más baja que el genérico */
+  font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+.section.pricing h2{
+  font-weight: 800;
+  letter-spacing: .2px;
+  line-height: 1.1;
+  margin-bottom: 14px;            /* menos alto */
+  font-size: clamp(1.6rem, 1rem + 2vw, 2.2rem);
+}
+
+/* Toggle (píldora, estados claros) */
+.toggle-pricing{
+  display:flex; justify-content:center; gap:.8rem;
+  margin: 16px 0 12px;
+}
+.toggle-pricing button{
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #2a2a2a;
+  color: #fff;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.toggle-pricing button.active{
+  background: linear-gradient(to right, #ff7f11, #ffad61);
+  color: #111;
+  box-shadow: 0 6px 18px rgba(255,125,0,.25);
+}
+.toggle-pricing .discount{ color:#ff7052; font-weight:800; }
+
+/* Grilla + compactación vertical */
+.pricing-cards{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  align-items: stretch;
+  margin-top: .5rem;
+}
+.pricing-card{
+  position: relative;
+  overflow: hidden;
+  padding: clamp(18px, 2.5vw, 28px);  /* ↓ menos padding */
+  border-radius: 18px;
+  text-align: left;
+  background-color: #1f1f1f;
+  box-shadow: 0 10px 24px rgba(0,0,0,.18);
+  display: flex; flex-direction: column;
+  gap: 10px;                         /* más compacto */
+  transition: transform .35s ease, box-shadow .35s ease, opacity .35s ease;
+  will-change: transform, box-shadow, opacity;
+}
+
+/* Efecto “shine” sutil al hover */
+.pricing-card::after{
+  content:"";
+  position:absolute; inset:-1px;
+  background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,.08) 45%, transparent 70%);
+  transform: translateX(-30%);
+  opacity: 0; pointer-events:none;
+  transition: transform .6s ease, opacity .6s ease;
+}
+.pricing-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(0,0,0,.32);
+}
+.pricing-card:hover::after{ opacity:1; transform: translateX(30%); }
+
+/* Títulos y descripciones */
+.pricing-card h3{
+  margin: 0 0 4px;
+  font-weight: 800;
+}
+.pricing-card .desc{
+  color:#cfcfcf;
+  font-size: clamp(.9rem, .2vw + .85rem, .98rem);
+  margin-bottom: .75rem;            /* ↓ */
+}
+
+/* Precio más sobrio (mantiene jerarquía) */
+.pricing-card .price{
+  font-weight: 800;
+  color: #fff;
+  font-size: clamp(1.8rem, 1rem + 2vw, 2.2rem);
+  margin: .5rem 0 .25rem;
+}
+.pricing-card .price span{
+  font-size: clamp(.85rem, .2vw + .8rem, .95rem);
+  color:#bdbdbd;
+}
+.pricing-card .big{ font-size: clamp(2rem, 1.2rem + 2.2vw, 2.5rem); }
+
+/* Ítems más compactos */
+.car-item{
+  font-size: clamp(.95rem, .3vw + .85rem, 1rem);
+  line-height: 1.55;
+  padding-top: 8px;                 /* ↓ */
+}
+.car-item p{ margin: .25em 0; }
+
+.car-boton1, .car-boton2{ padding-top: 14px; } /* ↓↓ */
+.car-botonno{ padding-top: 16px; }
+
+.pricing-card .card-btn{
+  align-self: start;
+  margin-top: 8px;                  /* ↓ */
+  padding: .7em 1.25em;
+  border-radius: 999px;
+  background: linear-gradient(to right, #ff7f11, #ffad61);
+  border: none; color:#fff; font-weight: 800;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.pricing-card .card-btn:hover{
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 10px 22px rgba(255,125,0,.28);
+}
+
+/* Resaltado suave al plan PRO (no rompe tu JS) */
+.pricing-card.pro{
+  background:#111;
+  box-shadow: 0 0 0 1px rgba(255,163,76,.35), 0 12px 30px rgba(0,0,0,.4);
+}
+
+/* Gradientes existentes respetados */
+.pricing-card.premium{ background: linear-gradient(135deg, #4b2d00, #ff7f11); }
+.pricing-card.starter{ background: linear-gradient(135deg, #1a0f00, #ff7f11); }
+
+/* Entrada con “stagger” cuando la sección se hace visible (usa tu .fade-in/.visible) */
+
+/* =========================================================
+   BOTÓN INSTAGRAM FLOTANTE (individual)
+   - Si usás el botón suelto .ig-fab además del grupo
+   ========================================================= */
+.ig-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 56px;
+  height: 56px;
+/*  border-radius: 50%;*/
+  display: grid;
+  place-items: center;
+/*  background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4);*/
+  background: linear-gradient(45deg, #ff7e5f, #feb47b);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+  z-index: 2000;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+  opacity: 0.55;
+}
+.ig-fab:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 16px 30px rgba(0,0,0,0.45);
+  opacity: 1;
+}
+.ig-fab svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* =========================================================
+   GRUPO DE BOTONES SOCIALES FLOTANTES
+   - Contenedor y estilos base/colores por red
+   ========================================================= */
+.social-fabs {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* separación entre botones */
+  z-index: 2000;
+}
+/* Base para todos los .fab */
+.fab {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+  opacity: 0.55; /* traslúcidos por defecto */
+}
+.fab:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 16px 30px rgba(0,0,0,0.45);
+  opacity: 1;
+}
+.fab svg {
+  width: 26px;
+  height: 26px;
+}
+/* Colores por red */
+.fab.ig { background:linear-gradient(45deg, #ff7e5f, #feb47b); }
+/*.fab.ig { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4); }*/
+.fab.fb { background: #1877f2; } /* Facebook */
+.fab.tw { background: #1da1f2; } /* Twitter/X */
+
+/* =========================================================
+   BOTÓN VOLVER AL MENÚ (esquina inferior izquierda)
+   ========================================================= */
+.fab.top {
+  position: fixed;
+  left: 10px;   /* separado de la izquierda */
+  bottom: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ff7f11;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+  opacity: 0.55;
+  z-index: 2000;
+}
+.fab.top:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 16px 30px rgba(0,0,0,0.45);
+  opacity: 1;
+}
+.fab.top svg {
+  width: 26px;
+  height: 26px;
+}
+/* =========================================================
+   WHATSAPP FLOTANTE (margen superior derecho)
+   ========================================================= */
+/* WhatsApp flotante */
+.fab.wa {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  background: #25D366;
+  z-index: 2600;          /* por encima de navbar y otros fabs */
+}
+.fab.wa svg { width: 26px; height: 26px; }
+
+/* Panel del editor */
+.wa-panel {
+  position: fixed;
+  top: calc(var(--nav-h) + 12px);
+  right: 16px;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+  padding: 12px;
+  display: none;
+  z-index: 2601;          /* por encima del botón */
+}
+.wa-panel.open { display: block; }
+.wa-panel header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.wa-panel header .title{font-weight:600;font-size:.95rem;}
+.wa-panel .wa-close{background:transparent;border:none;color:#aaa;cursor:pointer;padding:6px;border-radius:8px;}
+.wa-panel .wa-close:hover{color:#fff;background:#1e1e1e;}
+.wa-panel .wa-text{width:100%;min-height:90px;resize:vertical;border-radius:10px;border:1px solid #333;background:#0c0c0c;color:#fff;padding:10px;}
+.wa-panel .wa-actions{display:flex;align-items:center;justify-content:space-between;margin-top:8px;}
+.wa-panel .wa-count{font-size:.8rem;color:#aaa;}
+.wa-panel .wa-send{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#25D366;color:#111;font-weight:700;border:none;cursor:pointer;}
+.wa-panel .wa-send svg{width:18px;height:18px;}
+
+@media (max-width: 768px){
+  .fab.wa{top:10px;right:10px;}
+  .fab.wa svg{width:22px;height:22px;}
+  .wa-panel{top:calc(var(--nav-h) + 8px); right:8px; width:min(92vw,360px);}
+}
+
+/* WhatsApp: asegurar visibilidad del panel */
+.wa-panel { display: none; position: fixed; top: calc(var(--nav-h) + 12px); right: 16px; z-index: 2601; }
+.wa-panel.open { display: block !important; }  /* <- clave */
+.fab.wa { position: fixed; top: 14px; right: 16px; z-index: 2600; background: #25D366; }
+
+
+/* =========================================================
+   LAYOUT / ESPACIADO
+   - Evita que los flotantes tapen contenido
+   ========================================================= */
+.section {
+  padding-bottom: max(100px, 12vh);
+}
+
+/* =========================================================
+   ANIMACIONES DE SCROLL (fade-in)
+   ========================================================= */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ======= MENU HAMBURGESA  ======= */
+.nav-toggle{
+  display:none;                /* se muestra solo en mobile */
+  position:absolute;
+  right:16px;
+  top:50%;
+  transform:translateY(-50%);
+  background:transparent;
+  border:0;
+  padding:8px;
+  cursor:pointer;
+  z-index: 1501;               /* sobre la navbar */
+}
+.nav-toggle span{
+  display:block;
+  width:26px;
+  height:2px;
+  background:#fff;
+  margin:5px 0;
+  transition:transform .25s ease, opacity .25s ease;
+}
+
+/* ======= Estado "X" cuando está abierto ======= */
+.nav-toggle.open span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2){ opacity:0; }
+.nav-toggle.open span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+
+/* Nav: subrayado animado en hover/focus */
+.nav-links a{
+  position: relative;
+  padding-bottom: 6px;              /* espacio para la línea */
+}
+
+.nav-links a::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;                         /* línea pegada abajo del texto */
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #ff7f11, #ffad61);
+  transform: scaleX(0);              /* oculta (0% de ancho) */
+  transform-origin: center;
+  transition: transform .25s ease;   /* animación suave */
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after{
+  transform: scaleX(1);              /* se expande al 100% */
+}
+
+/* =========================================================
+   RESPONSIVE (<= 768px)
+   - Ajustes para móviles, incluyendo visibilidad de logos
+   ========================================================= */
+@media (max-width: 768px) {
+  /* Navbar más baja y menú con menos gap */
+  :root { --nav-h: 56px; }
+  .nav-links { gap: 1em; }
+
+  /* Ocultar el logo de la navbar en móviles (se mantiene el flotante) */
+  .navbar .logo { display: none !important; }
+
+  /* Logo flotante un poco más chico */
+  .logo-fab { width: 52px; height: 52px; }
+
+  /* Botón volver al menú (se redefinió originalmente con right:78px) */
+  .fab.top {
+    right: 78px;            /* mantiene tu ajuste existente */
+    width: 48px;
+    height: 48px;
+  }
+  .fab.top svg { width: 22px; height: 22px; }
+
+  /* Botones sociales más chicos */
+  .fab { width: 48px; height: 48px; }
+  .fab svg { width: 22px; height: 22px; }
+
+  /* Instagram suelto (si se usa .ig-fab individual) */
+  .ig-fab {
+    right: 14px;
+    bottom: 14px;
+    width: 52px;
+    height: 52px;
+  }
+  .ig-fab svg { width: 26px; height: 26px; }
+}
+
+/* menu hamburguesa */
+/* ======= Mobile (≤768px) ======= */
+@media (max-width: 768px){
+  /* mostrar el botón y centrarlo en la navbar */
+  .nav-toggle{
+    display:block;
+    position:absolute;
+    left:50%;
+    right:auto;
+    top:50%;
+    transform: translate(-50%, -50%); /* centra X e Y */
+    z-index:1501;
+    padding:10px;        /* mejor área táctil */
+  }
+
+  /* panel del menú (queda igual, sólo referencia) */
+  .nav-links{
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    transform: none;
+    display: none;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding: 16px 24px 20px;
+    background:#111;
+    border-bottom: 1px solid #2a2a2a;
+    z-index: 1500;
+    text-align: center;
+  }
+  .nav-links.open{ display:flex !important; }
+
+  /* opcional: atenuar WA mientras el menú está abierto */
+  body.menu-open .fab.wa{ opacity:.2; pointer-events:none; }
+}
+
+/*LINEA DEBAJO DEL NAV*/
+@media (max-width: 768px){
+  .nav-links a::after{ height: 3px; }
+}
+
+@media (prefers-reduced-motion: no-preference){
+  .section.pricing .pricing-card{ opacity:0; transform: translateY(14px); }
+  .section.pricing.visible .pricing-card{ opacity:1; transform: translateY(0); }
+  .section.pricing.visible .pricing-card:nth-child(1){ transition-delay:.05s; }
+  .section.pricing.visible .pricing-card:nth-child(2){ transition-delay:.12s; }
+  .section.pricing.visible .pricing-card:nth-child(3){ transition-delay:.18s; }
+}
+
+/* Responsive fino */
+@media (max-width: 992px){
+  .pricing-card{ padding: 18px; }
+}
+@media (max-width: 768px){
+  .toggle-pricing{ gap:.6rem; }
+  .toggle-pricing button{ padding: 8px 14px; font-size:.95rem; }
+  .pricing-card{ gap:8px; }
+}
+
+/* =========================================================
+   POP al alternar (buttons + cards) y botones alineados abajo
+   ========================================================= */
+
+/* 1) Animaciones */
+@keyframes pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes cardsPop {
+  0%   { transform: translateY(0) scale(1); box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+  50%  { transform: translateY(-4px) scale(1.02); box-shadow: 0 16px 36px rgba(0,0,0,.28); }
+  100% { transform: translateY(0) scale(1); box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+}
+
+/* 2) Pop en el botón activo (se re-dispara cada vez que cambia .active) */
+.toggle-pricing button.active { animation: pop .35s ease; }
+
+/* 3) Pop de las tarjetas al cambiar entre Monthly/Annually
+      (usa :has, soportado por navegadores modernos) */
+.section.pricing:has(.toggle-pricing button:nth-child(1).active) .pricing-card {
+  animation: cardsPop .38s ease;
+}
+.section.pricing:has(.toggle-pricing button:nth-child(2).active) .pricing-card {
+  animation: cardsPop .38s ease;
+}
+
+/* 4) Alinear los 3 botones al mismo nivel (baseline)
+      Empujamos el contenedor del botón al fondo de cada tarjeta */
+.pricing-card { display: flex; flex-direction: column; }
+.car-boton1, .car-boton2, .car-botonno {
+  margin-top: auto !important;      /* baja el bloque del botón al fondo */
+  padding-top: 0 !important;        /* limpiamos padding superior previo */
+  display: flex;                     /* para que el botón no estire la tarjeta */
+}
+.pricing-card .card-btn { align-self: flex-start; } /* mantiene alineación a la izquierda */
+
+/* =========================================================
+   Blur + Counter-Flip del precio al alternar Monthly/Annually
+   (solo CSS, aprovecha .active en los botones)
+   ========================================================= */
+
+/* Profundidad 3D para el flip */
+.section.pricing{ perspective: 900px; perspective-origin: 50% 40%; }
+
+/* El texto del precio "gira" y hace blur */
+.pricing-card .price p{
+  display:inline-block;
+  backface-visibility:hidden;
+  transform-origin: 50% 60%;
+  will-change: transform, opacity, filter;
+}
+
+/* Variantes para forzar el re-disparo del efecto en cada cambio */
+@keyframes priceFlipA{
+  0%   { transform: rotateX(0) translateY(0);   opacity:1; filter:blur(0); }
+  45%  { transform: rotateX(90deg) translateY(-4px); opacity:.0; filter:blur(3px); }
+  55%  { transform: rotateX(-90deg) translateY(4px); opacity:.0; filter:blur(3px); }
+  100% { transform: rotateX(0) translateY(0);   opacity:1; filter:blur(0); }
+}
+@keyframes priceFlipB{
+  0%   { transform: rotateX(0) translateY(0);   opacity:1; filter:blur(0); }
+  45%  { transform: rotateX(-90deg) translateY(4px); opacity:.0; filter:blur(3px); }
+  55%  { transform: rotateX(90deg) translateY(-4px); opacity:.0; filter:blur(3px); }
+  100% { transform: rotateX(0) translateY(0);   opacity:1; filter:blur(0); }
+}
+
+/* El sufijo (/mo o /yr) acompaña con un pequeño fade/slide */
+@keyframes priceSpanA{
+  0% { opacity:1; transform: translateY(0); filter:blur(0); }
+  40%{ opacity:0; transform: translateY(-6px); filter:blur(2px); }
+  60%{ opacity:0; transform: translateY(6px);  filter:blur(2px); }
+  100%{opacity:1; transform: translateY(0);   filter:blur(0); }
+}
+@keyframes priceSpanB{
+  0% { opacity:1; transform: translateY(0); filter:blur(0); }
+  40%{ opacity:0; transform: translateY(6px);  filter:blur(2px); }
+  60%{ opacity:0; transform: translateY(-6px); filter:blur(2px); }
+  100%{opacity:1; transform: translateY(0);   filter:blur(0); }
+}
+
+/* Disparo del efecto según el botón activo (usa :has) */
+.section.pricing:has(.toggle-pricing button:nth-child(1).active) .pricing-card .price p{
+  animation: priceFlipA .55s ease both;
+}
+.section.pricing:has(.toggle-pricing button:nth-child(1).active) .pricing-card .price span{
+  display:inline-block; animation: priceSpanA .55s ease both;
+}
+.section.pricing:has(.toggle-pricing button:nth-child(2).active) .pricing-card .price p{
+  animation: priceFlipB .55s ease both;
+}
+.section.pricing:has(.toggle-pricing button:nth-child(2).active) .pricing-card .price span{
+  display:inline-block; animation: priceSpanB .55s ease both;
+}
+
+/* =========================================================
+   Flip + Blur también para .desc y items (.car-item / .car-itemno)
+   con stagger suave en sus <p>
+   ========================================================= */
+
+/* Preparación */
+.pricing-card .desc,
+.pricing-card .car-item,
+.pricing-card .car-itemno,
+.pricing-card .car-item p,
+.pricing-card .car-itemno p{
+  backface-visibility: hidden;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity, filter;
+}
+
+/* Keyframes (dos variantes para re-disparar según toggle) */
+@keyframes contentFlipA{
+  0%   { transform: rotateX(0) translateY(0);    opacity:1; filter:blur(0); }
+  40%  { transform: rotateX(22deg) translateY(-4px); opacity:0; filter:blur(2px); }
+  60%  { transform: rotateX(-22deg) translateY(4px); opacity:0; filter:blur(2px); }
+  100% { transform: rotateX(0) translateY(0);    opacity:1; filter:blur(0); }
+}
+@keyframes contentFlipB{
+  0%   { transform: rotateX(0) translateY(0);    opacity:1; filter:blur(0); }
+  40%  { transform: rotateX(-22deg) translateY(4px); opacity:0; filter:blur(2px); }
+  60%  { transform: rotateX(22deg) translateY(-4px); opacity:0; filter:blur(2px); }
+  100% { transform: rotateX(0) translateY(0);    opacity:1; filter:blur(0); }
+}
+
+/* Disparo cuando está activo el primer botón (Monthly) */
+.section.pricing:has(.toggle-pricing button:nth-child(1).active) .pricing-card .desc,
+.section.pricing:has(.toggle-pricing button:nth-child(1).active) .pricing-card .car-item,
+.section.pricing:has(.toggle-pricing button:nth-child(1).active) .pricing-card .car-itemno{
+  animation: contentFlipA .48s ease both;
+}
+/* Stagger en los párrafos de la lista */
+.section.pricing:has(.toggle-pricing button:nth-child(1).active) .pricing-card .car-item p:nth-child(1),
+.section.pricing:has(.toggle-pricing button:nth-child(1).active) .pricing-card .car-itemno p:nth-child(1){ animation: contentFlipA .50s ease both .02s; }
+.section.pricing:has(.toggle-pricing button:nth-child(1).active) .pricing-card .car-item p:nth-child(2),
+.section.pricing:has(.toggle-pricing button:nth-child(1).active) .pricing-card .car-itemno p:nth-child(2){ animation: contentFlipA .50s ease both .06s; }
+.section.pricing:has(.toggle-pricing button:nth-child(1).active) .pricing-card .car-item p:nth-child(3),
+.section.pricing:has(.toggle-pricing button:nth-child(1).active) .pricing-card .car-itemno p:nth-child(3){ animation: contentFlipA .50s ease both .10s; }
+.section.pricing:has(.toggle-pricing button:nth-child(1).active) .pricing-card .car-item p:nth-child(4),
+.section.pricing:has(.toggle-pricing button:nth-child(1).active) .pricing-card .car-itemno p:nth-child(4){ animation: contentFlipA .50s ease both .14s; }
+
+/* Disparo cuando está activo el segundo botón (Annually) */
+.section.pricing:has(.toggle-pricing button:nth-child(2).active) .pricing-card .desc,
+.section.pricing:has(.toggle-pricing button:nth-child(2).active) .pricing-card .car-item,
+.section.pricing:has(.toggle-pricing button:nth-child(2).active) .pricing-card .car-itemno{
+  animation: contentFlipB .48s ease both;
+}
+/* Stagger en los párrafos (Annually) */
+.section.pricing:has(.toggle-pricing button:nth-child(2).active) .pricing-card .car-item p:nth-child(1),
+.section.pricing:has(.toggle-pricing button:nth-child(2).active) .pricing-card .car-itemno p:nth-child(1){ animation: contentFlipB .50s ease both .02s; }
+.section.pricing:has(.toggle-pricing button:nth-child(2).active) .pricing-card .car-item p:nth-child(2),
+.section.pricing:has(.toggle-pricing button:nth-child(2).active) .pricing-card .car-itemno p:nth-child(2){ animation: contentFlipB .50s ease both .06s; }
+.section.pricing:has(.toggle-pricing button:nth-child(2).active) .pricing-card .car-item p:nth-child(3),
+.section.pricing:has(.toggle-pricing button:nth-child(2).active) .pricing-card .car-itemno p:nth-child(3){ animation: contentFlipB .50s ease both .10s; }
+.section.pricing:has(.toggle-pricing button:nth-child(2).active) .pricing-card .car-item p:nth-child(4),
+.section.pricing:has(.toggle-pricing button:nth-child(2).active) .pricing-card .car-itemno p:nth-child(4){ animation: contentFlipB .50s ease both .14s; }
+
+/*service*/
+/* =========================================================
+   SERVICES — sombra sutil + degradé glossy + “sweep” diagonal
+   ========================================================= */
+
+/* Contenedor de tarjetas: sombra más limpia y suave */
+#services .cards{
+  background: rgba(31,31,32,.82);
+  border: 1px solid rgba(255,255,255,.05);
+  box-shadow: 0 12px 28px rgba(0,0,0,.20);
+}
+
+/* Tarjeta individual */
+#services .card{
+  position: relative;
+  overflow: hidden;                 /* para recortar el brillo diagonal */
+  border-radius: 16px;
+  padding: 2em;
+  /* Degradé de arriba hacia abajo, terminando en negro “brilloso” */
+  background: linear-gradient(180deg, #2b2b2c 0%, #1b1b1c 48%, #0b0b0c 100%);
+  /* Sombra sutil y profesional + leve “specular” interno */
+  box-shadow: 0 10px 24px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.06);
+  transition: transform .35s ease, box-shadow .35s ease, filter .35s ease;
+}
+
+/* Hover: elevación suave */
+#services .card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.05);
+  filter: brightness(1.02);
+}
+
+/* Brillo diagonal “pasada de luz” */
+#services .card::before{
+  content:"";
+  position: absolute;
+  top: -60%;
+  left: -120%;
+  width: 220%;
+  height: 220%;
+  /* rayo diagonal con leve tinte cálido */
+  background: linear-gradient(130deg,
+              rgba(255,255,255,0) 46%,
+              rgba(255, 190, 120, .12) 50%,
+              rgba(255,255,255,0) 54%);
+  transform: translateX(0) rotate(0.001deg);
+  transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .9s ease;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;           /* luz realista sobre fondo oscuro */
+}
+#services .card:hover::before{
+  transform: translateX(55%);
+  opacity: .9;
+}
+
+/* Sheen vertical sutil para efecto “glossy” */
+#services .card::after{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    linear-gradient(180deg,
+      rgba(255,255,255,.06) 0%,
+      rgba(255,255,255,0) 20% 70%,
+      rgba(255,255,255,.05) 100%);
+  pointer-events:none;
+}
+
+/* Accesibilidad: reducir movimiento si el usuario lo pide */
+@media (prefers-reduced-motion: reduce){
+  #services .card,
+  #services .card::before{
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+/* =========================================================
+   SERVICES — Halo/Glow del ícono al hover de la tarjeta
+   ========================================================= */
+#services .card .icon{
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  isolation: isolate;                 /* para que el halo no afecte alrededor */
+}
+
+/* Halo suave (radial) detrás del ícono */
+#services .card .icon::before{
+  content:"";
+  position:absolute;
+  inset:-10px;
+  border-radius: 14px;
+  background:
+    radial-gradient(30% 30% at 40% 30%, rgba(255,210,160,.30) 0%, rgba(255,210,160,0) 70%),
+    radial-gradient(60% 60% at 60% 70%, rgba(255,140,64,.22) 0%, rgba(255,140,64,0) 75%);
+  filter: blur(10px);
+  opacity: 0;
+  transform: scale(.85);
+  transition: opacity .45s ease, transform .45s ease, filter .45s ease;
+  z-index: -1;                         /* queda detrás del ícono */
+}
+
+/* Glow y leve lift del ícono */
+#services .card .foto-car{
+  transition: transform .35s ease, filter .35s ease;
+}
+#services .card:hover .foto-car{
+  transform: translateY(-2px) scale(1.02);
+  filter: drop-shadow(0 6px 14px rgba(255,140,64,.28));
+}
+
+/* Activa el halo cuando se hace hover en la card */
+#services .card:hover .icon::before{
+  opacity: .9;
+  transform: scale(1);
+  filter: blur(8px);
+}
+
+/* Respeta preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce){
+  #services .card .foto-car,
+  #services .card .icon::before{
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+/* =========================================================
+   SERVICES — Sparkle en ícono + zoom suave en hover
+   ========================================================= */
+
+/* 1) Zoom sutil de la tarjeta (se suma a la elevación que ya tenía) */
+#services .card{
+  transform-origin: 50% 55%;
+}
+#services .card:hover{
+  transform: translateY(-6px) scale(1.015); /* elevación + zoom */
+}
+
+/* 2) Sparkle (estrella) que “parpadea” al pasar el mouse */
+@keyframes sparkleFlash {
+  0%   { transform: translate(0,0) rotate(45deg) scale(.6); opacity: 0; filter: blur(0); }
+  20%  { opacity: .95; }
+  50%  { transform: translate(6px,-8px) rotate(45deg) scale(1); opacity: .95; filter: blur(.2px); }
+  100% { transform: translate(12px,-14px) rotate(45deg) scale(.6); opacity: 0; filter: blur(0); }
+}
+
+/* Usamos ::after del contenedor del ícono (tenés ::before para el halo) */
+#services .card .icon{
+  position: relative;
+  isolation: isolate;
+}
+#services .card .icon::after{
+  content: "";
+  position: absolute;
+  top: -6px;                 /* cerca de la esquina sup izq del icono */
+  left: -8px;
+  width: 18px;
+  height: 18px;
+  /* “estrella” hecha con dos barras (+) que rotamos 45° */
+  background:
+    linear-gradient(to bottom, rgba(255,210,160,.0) 45%, rgba(255,210,160,.95) 45% 55%, rgba(255,210,160,.0) 55%) ,
+    linear-gradient(to right,  rgba(255,210,160,.0) 45%, rgba(255,210,160,.95) 45% 55%, rgba(255,210,160,.0) 55%);
+  border-radius: 2px;
+  transform: rotate(45deg) scale(.7);
+  opacity: 0;
+  filter: drop-shadow(0 0 8px rgba(255,160,80,.35));
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: sparkleFlash 1.8s ease-in-out infinite;
+  animation-play-state: paused;        /* solo se anima en hover */
+}
+
+/* Activa el brillo al hover */
+#services .card:hover .icon::after{
+  animation-play-state: running;
+}
+
+/* Pequeña variación de tiempos por tarjeta (más natural) */
+#services .cards .card:nth-child(1) .icon::after{ animation-delay: .05s; }
+#services .cards .card:nth-child(2) .icon::after{ animation-delay: .18s; }
+#services .cards .card:nth-child(3) .icon::after{ animation-delay: .28s; }
+
+/* Respeta reduce motion */
+@media (prefers-reduced-motion: reduce){
+  #services .card:hover{ transform: translateY(-4px); }
+  #services .card .icon::after{
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+/* =========================================================
+   SERVICES — Dos sparkles (fijo + viajero hacia la esquina)
+   ========================================================= */
+
+/* Reutilizamos ::before del .icon (ya hacía el halo) y le
+   agregamos DOS estrellas como capas extra del background.
+   - Las 2 primeras capas = halo (radiales) -> fijas
+   - 3ª y 4ª capas = estrella fija (arriba-izq)
+   - 5ª y 6ª capas = estrella que se mueve a la esquina opuesta
+*/
+#services .card .icon::before{
+  content:"";
+  position:absolute;
+  inset:-10px;
+  border-radius: 14px;
+  /* Capas (2 halos + 2 barras estrella fija + 2 barras estrella viajera) */
+  background:
+    radial-gradient(30% 30% at 40% 30%, rgba(255,210,160,.30) 0%, rgba(255,210,160,0) 70%),
+    radial-gradient(60% 60% at 60% 70%, rgba(255,140,64,.22) 0%, rgba(255,140,64,0) 75%),
+    linear-gradient(to bottom, rgba(255,210,160,0) 45%, rgba(255,210,160,.95) 45% 55%, rgba(255,210,160,0) 55%),
+    linear-gradient(to right,  rgba(255,210,160,0) 45%, rgba(255,210,160,.95) 45% 55%, rgba(255,210,160,0) 55%),
+    linear-gradient(to bottom, rgba(255,210,160,0) 45%, rgba(255,210,160,.95) 45% 55%, rgba(255,210,160,0) 55%),
+    linear-gradient(to right,  rgba(255,210,160,0) 45%, rgba(255,210,160,.95) 45% 55%, rgba(255,210,160,0) 55%);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-size:
+    100% 100%, 100% 100%,     /* halos */
+    18px 18px, 18px 18px,     /* estrella fija (+) */
+    14px 14px, 14px 14px;     /* estrella viajera (+) */
+  background-position:
+    center center, center center, /* halos */
+    6px 6px, 6px 6px,             /* fija: cerca del borde sup-izq */
+    55% 45%, 55% 45%;             /* viajera: arranca en zona media */
+  filter: blur(10px);
+  opacity: 0;                     /* igual que antes: aparece en hover */
+  transform: scale(.85);
+  transition: opacity .45s ease, transform .45s ease, filter .45s ease;
+  z-index: -1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+
+  /* Animación de la estrella viajera (solo cambia pos de las capas 5 y 6) */
+  animation: sparkOpp 1.8s ease-in-out infinite;
+  animation-play-state: paused;   /* sólo en hover */
+}
+
+/* En hover, activamos el halo y la animación */
+#services .card:hover .icon::before{
+  opacity: .9;
+  transform: scale(1);
+  filter: blur(8px);
+  animation-play-state: running;
+}
+
+/* Ligeras variaciones por tarjeta para que no “sincronicen” */
+#services .cards .card:nth-child(1) .icon::before{ animation-delay: .08s; }
+#services .cards .card:nth-child(2) .icon::before{ animation-delay: .18s; }
+#services .cards .card:nth-child(3) .icon::before{ animation-delay: .28s; }
+
+/* El sparkle original del ::after sigue igual (parpadeo pequeño).
+   De paso, mantenemos el zoom suave en la tarjeta: */
+#services .card{ transform-origin: 50% 55%; }
+#services .card:hover{ transform: translateY(-6px) scale(1.015); }
+
+/* Trayectoria de la estrella viajera (capas 5 y 6 del background) */
+@keyframes sparkOpp{
+  /* Formato: pos halo1, halo2, fija-v1, fija-h1, viajera-v, viajera-h */
+  0%{
+    background-position:
+      center center, center center,
+      6px 6px, 6px 6px,
+      55% 45%, 55% 45%;
+  }
+  40%{
+    background-position:
+      center center, center center,
+      6px 6px, 6px 6px,
+      72% 32%, 72% 32%;
+  }
+  70%{
+    background-position:
+      center center, center center,
+      6px 6px, 6px 6px,
+      86% 64%, 86% 64%;
+  }
+  100%{
+    background-position:
+      center center, center center,
+      6px 6px, 6px 6px,
+      calc(100% - 10px) calc(100% - 12px),
+      calc(100% - 10px) calc(100% - 12px);
+  }
+}
+
+/* Respeta preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce){
+  #services .card:hover{ transform: translateY(-4px); }
+  #services .card .icon::before{ animation: none !important; }
+}

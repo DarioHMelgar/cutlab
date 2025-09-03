@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- =========================================================
+       META & ASSETS
+       ========================================================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CutLab</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/index.css" />
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="/imgenes/CutLab-Studio-Gris.png" />
+    <!--Tipografia -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+  <!-- =========================================================
+       NAVIGATION
+       - Logo en línea + menú centrado (id="menu" para anclajes)
+       ========================================================= -->
+  <nav id="menu" class="navbar" aria-label="Main navigation">
+    <div class="logo">
+      <img src="/imgenes/CutLab-Studio-Logo.png" alt="logo" />
+    </div>
+    <!-- A) Botón hamburguesa -->
+    <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul id="primary-nav" class="nav-links">
+      <li><a href="#services">SERVICES</a></li>
+      <li><a href="#pricing">PRICING</a></li>
+      <li><a href="#gallery">VIDEO GALLERY</a></li>
+      <li><a href="#contact">CONTACT US</a></li>
+    </ul>
+  </nav>
+
+  <!-- =========================================================
+       HERO
+       ========================================================= -->
+  <section id="hero" class="section hero fade-in" aria-labelledby="hero-title">
+    <h1 id="hero-title"><span>You shoot</span> <strong>WE EDIT!</strong></h1>
+    <button class="cta" type="button">Let's work together!</button>
+  </section>
+  <!-- =========================================================
+       SERVICES
+       ========================================================= -->
+  <section id="services" class="section services fade-in" aria-labelledby="services-title">
+    <h2 id="services-title">OUR SERVICES</h2>
+    <p class="subtext">Video Editing, Motion Design, Social Content & Finishing Services.</p>
+
+    <div class="cards" role="list">
+      <!-- Video Editing -->
+      <article class="card" role="listitem">
+        <div class="icon" aria-hidden="true">
+          <img class="foto-car" src="/imgenes/Cámara.png" alt="Imagen" />
+        </div>
+        <h3>Video Editing</h3>
+        <p class="titulo-car">Story-first editing for ads, reels, brand videos & events.</p>
+        <ul>
+          <li>Cutdowns & Trailers</li>
+          <li>Reels / Shorts</li>
+          <li>Corporate & Product</li>
+        </ul>
+        <button class="card-btn" type="button">See plans →</button>
+      </article>
+
+      <!-- Motion Graphics -->
+      <article class="card" role="listitem">
+        <div class="icon" aria-hidden="true">
+          <img class="foto-car" src="/imgenes/Motion-Graphics.png" alt="imagen" />
+        </div>
+        <h3>Motion Graphics</h3>
+        <p class="titulo-car">Clean Titles, Lower Thirds, Animated Icons & Logo Stings.</p>
+        <ul>
+          <li>2D Text & Shapes</li>
+          <li>Logo Animations</li>
+          <li>Explainers</li>
+        </ul>
+        <button class="card-btn" type="button">Start a project →</button>
+      </article>
+
+      <!-- Social Content -->
+      <article class="card" role="listitem">
+        <div class="icon" aria-hidden="true">
+          <img class="foto-car" src="/imgenes/Social-Content.png" alt="imagen" />
+        </div>
+        <h3>Social Content</h3>
+        <p class="titulo-car">Packages optimized for Instagram, TikTok & YouTube Shorts.</p>
+        <ul>
+          <li>Hooks & Captions</li>
+          <li>Subtitles Burned-In</li>
+          <li>9:16 / 1:1 / 16:9</li>
+        </ul>
+        <button class="card-btn" type="button">See examples →</button>
+      </article>
+      <article class="card" role="listitem">
+        <div class="icon" aria-hidden="true">
+          <img class="foto-car" src="/imgenes/Color-and-Finishing.png" alt="imagen" />
+        </div>
+        <h3>Color & Finishing</h3>
+        <p class="titulo-car">Look development, matching & final polish in DaVinci Resolve </p>
+        <ul>
+          <li>Look/LUT Creation</li>
+          <li>Skin Tone Balance</li>
+          <li>Delivery In 4K</li>
+        </ul>
+        <button class="card-btn" type="button">See examples →</button>
+      </article>
+      <article class="card" role="listitem">
+        <div class="icon" aria-hidden="true">
+          <img class="foto-car" src="/imgenes/Sound-Post.png" alt="imagen" />
+        </div>
+        <h3>Sound Post</h3>
+        <p class="titulo-car">Dialogue cleanup, SFX & mix for punchy, clear storytelling</p>
+        <ul>
+          <li>Noise Reduction</li>
+          <li>SFX</li>
+          <li>Mix & Loudness</li>
+        </ul>
+        <button class="card-btn" type="button">See examples →</button>
+      </article>
+      <article class="card" role="listitem">
+        <div class="icon" aria-hidden="true">
+          <img class="foto-car" src="/imgenes/YouTube-Packages.png" alt="imagen" />
+        </div>
+        <h3>YouTube Packages</h3>
+        <p class="titulo-car">End-to-end editing for creators & brands with deadlines</p>
+        <ul>
+          <li>Intro/Outro Templates</li>
+          <li>Chapters & Thumbnails</li>
+          <li>Weekly Scheduling</li>
+        </ul>
+        <button class="card-btn" type="button">See examples →</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PRICING
+       ========================================================= -->
+  <section id="pricing" class="section pricing fade-in" aria-labelledby="pricing-title">
+    <h2 id="pricing-title">More content, less stress: <strong>WE EDIT FOR YOU</strong></h2>
+
+    <div class="toggle-pricing" role="tablist" aria-label="Billing period">
+      <button class="active" role="tab" aria-selected="true" type="button">Monthly</button>
+      <button role="tab" aria-selected="false" type="button">Annually <span class="discount">-30%</span></button>
+    </div>
+
+    <div class="pricing-cards" role="list">
+      <!-- STARTER -->
+      <article class="pricing-card starter" role="listitem">
+        <h3>STARTER</h3>
+        <p class="desc">Perfect for brands that generate continuous content without hassles.</p>
+        <div class="price">
+          <p>$600<span>/mo</span></p>
+        </div>
+        <div class="car-item">
+          <p>Delivery in 2 business days</p>
+          <p>Unlimited revisions</p>
+          <p>Dedicated Video Editor</p>
+        </div>
+        <div class="car-boton1">
+        <button class="card-btn" type="button">Sign Up Now →</button>
+        </div>
+      </article>
+
+      <!-- PRO -->
+      <article class="pricing-card pro" role="listitem">
+        <h3>PRO <span class="tag">Most Popular</span></h3>
+        <p class="desc">Best for when high-volume, fast-turnaround is your jam</p>
+        <div class="price">
+          <p>$1999<span>/mo</span></p>
+        </div>
+        <div class="car-item">
+          <p>1 Day turnaround</p>
+          <p>Unlimited revisions</p>
+          <p>Dedicated Video Editor</p>
+          <p>Unlimited Users</p>
+        </div>
+        <div class="car-boton2">
+        <button class="card-btn" type="button">Sign Up Now →</button>
+        </div>
+      </article>
+
+      <!-- PREMIUM -->
+      <article class="pricing-card premium" role="listitem">
+        <h3>PREMIUM</h3>
+        <p class="desc">Perfect for teams needing a full time video editor.</p>
+        <div class="price big">
+          <p>Let’s talk</p>
+        </div>
+        <div class="car-itemno">
+          <p>Delivery in 2 business days</p>
+          <p>Unlimited revisions </p>
+          <p>Dedicated Video Editor</p>
+          <p>Account support team</p>
+          <p>Colaboration tools</p>
+        </div>
+        <div class="car-botonno">
+        <button class="card-btn" type="button">Contact Sales →</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIDEO GALLERY
+       - 3 por fila (responsive). YouTube / Vimeo / Local
+       ========================================================= -->
+  <section id="gallery" class="section fade-in" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">VIDEO GALLERY</h2>
+    <p class="subtext">Showcase of recent projects.</p>
+
+    <div class="video-grid">
+      <!-- YouTube -->
+      <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/ozbRBidNbOY" title="YouTube video player" loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+      </div>
+
+      <!-- Vimeo -->
+      <div class="video-card">
+        <iframe src="/videos/MERCEDES BENZ - ENTREGA DE PREMIOS - RESUMEN HD.mp4" title="Vimeo video player"
+          loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+
+      <!-- Video local -->
+      <div class="video-card">
+        <video controls preload="metadata">
+          <source src="/videos/PEDIDOS YA - 15 AÑOS HD.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <div class="video-card">
+        <video controls preload="metadata">
+          <source src="/videos/Video WEB.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <!-- Otro Vimeo -->
+      <div class="video-card">
+        <iframe src="https://player.vimeo.com/video/1035647668" title="Vimeo video player" loading="lazy"
+          allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="video-card">
+        <iframe src="https://player.vimeo.com/video/1035651876" title="Vimeo video player" loading="lazy"
+          allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+  </section>
+
+  <!-- =========================================================
+       CONTACT
+       ========================================================= -->
+  <section id="contact" class="section contact fade-in" aria-labelledby="contact-title">
+    <h2 id="contact-title">CONTACT US</h2>
+    <form id="contactForm">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="E-mail" required />
+      <input type="text" placeholder="Company" />
+      <select required>
+        <option value="">Estimated Budget</option>
+        <option value="$500-$1,000">$500-$1,000</option>
+        <option value="$1,000-$5,000">$1,000-$5,000</option>
+      </select>
+      <textarea placeholder="How can we help you?"></textarea>
+      <button type="submit" class="cta">Send message →</button>
+    </form>
+  </section>
+
+  <!-- =========================================================
+       SCRIPTS (Core + Fade-in on scroll)
+       ========================================================= -->
+  <script src="js/index.js" defer></script>
+
+  <script>
+    // Fade-in animation on scroll
+    document.addEventListener("DOMContentLoaded", () => {
+      const faders = document.querySelectorAll(".fade-in");
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, { threshold: 0.2 });
+      faders.forEach(el => observer.observe(el));
+    });
+  </script>
+
+  <!-- =========================================================
+       FLOATING ACTIONS
+       - Redes (derecha) + Volver al menú (izquierda) + Logo flotante
+       ========================================================= -->
+
+  <!-- Social buttons -->
+  <div class="social-fabs" aria-label="Social links">
+    <!-- con URL -->
+    <a class="fab ig" href="https://www.instagram.com/cutlab.studio/" target="_blank" rel="noopener noreferrer"
+      title="Instagram">
+      <img src="/logos/Instagram_logo_2016.svg.webp" alt="Instagram" width="32" height="32" loading="lazy">
+    </a>
+    <!-- Instagram -->
+    <!--     <a class="fab ig" href="https://www.instagram.com/cutlab.studio/"
+      data-mobile="instagram://user?username=cutlab.studio/" target="_blank" rel="noopener noreferrer"
+      aria-label="Instagram">
+
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+      <path d="M224,202.66A53.34,53.34,0,1,0,277.34,256,53.38,53.38,0,0,0,224,202.66ZM398.8,80a48,48,0,0,0-48-48H97.2a48,48,0,0,0-48,48V432a48,48,0,0,0,48,48H350.8a48,48,0,0,0,48-48ZM224,338a82,82,0,1,1,82-82A82,82,0,0,1,224,338Zm85-148a19,19,0,1,1,19-19A19,19,0,0,1,309,190Z"/>
+    </svg>-->
+    <!--   <svg viewBox="0 0 448 512" aria-hidden="true">
+        <path fill="currentColor"
+          d="M224 202.7a53.3 53.3 0 1 0 53.3 53.3A53.3 53.3 0 0 0 224 202.7Zm124.7-41.4a31.1 31.1 0 1 0-31.1-31.1a31.1 31.1 0 0 0 31.1 31.1ZM398.8 80A93.3 93.3 0 0 0 368 64.5C336.1 53.4 254.6 48 224 48s-112.1 5.4-144 16.5A93.3 93.3 0 0 0 49.2 80C38.1 111.9 32.7 193.4 32.7 224s5.4 112.1 16.5 144a93.3 93.3 0 0 0 31.8 31.8c31.9 11.1 113.4 16.5 144 16.5s112.1-5.4 144-16.5a93.3 93.3 0 0 0 31.8-31.8c11.1-31.9 16.5-113.4 16.5-144s-5.4-112.1-16.5-144ZM224 362.7a138.7 138.7 0 1 1 138.7-138.7A138.7 138.7 0 0 1 224 362.7Z" />
+      </svg>-->
+    </a>
+
+    <!-- Facebook 
+    <a class="fab fb" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <svg viewBox="0 0 320 512" aria-hidden="true">
+        <path fill="currentColor" d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S293.3 0 268.09 0c-73.3 0-121.17 44.38-121.17 124.72v70.62H86.41V288h60.51v224h92.66V288z"/>
+      </svg>
+    </a>-->
+
+    <!-- Twitter / X 
+    <a class="fab tw" href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+      <svg viewBox="0 0 512 512" aria-hidden="true">
+        <path fill="currentColor" d="M459.4 151.7c.3 4.5 .3 9.1 .3 13.6 0 138.7-105.6 298.5-298.5 298.5-59.5 0-114.9-17.2-161.6-47.1 8.4 1 16.8 1.6 25.6 1.6 49.1 0 94.2-16.8 130-45.7-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.2-52-84.2-103v-1.3c14 7.8 30 12.7 47.1 13.3-28.1-18.8-46.4-51-46.4-87.3 0-19.4 5.2-37.4 14.3-52.9 51.9 63.7 129.3 105.6 216.3 110.2-1.6-7.8-2.6-15.9-2.6-24 0-58.2 47.1-105.6 105.6-105.6 30.4 0 57.9 12.7 77.2 33.1 24-4.5 46.7-13.6 67.2-25.6-7.8 24.6-24.6 45.7-46.4 58.8 21.4-2.3 42.1-8.1 61-16.2-14.6 21.1-32.7 39.9-53.6 54.6z"/>
+      </svg>
+    </a>-->
+  </div>
+
+  <!-- Back to top / Home button -->
+<!--  <a href="#menu" class="fab top" aria-label="Back to top">
+    <svg viewBox="0 0 384 512" aria-hidden="true">
+      <path fill="currentColor"
+        d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V464c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z" />
+    </svg>
+  </a>-->
+
+  <!-- Floating logo (top-left, visible on scroll) -->
+  <a href="#menu" class="fab logo-fab" aria-label="Home">
+    <img src="/imgenes/CutLab-Studio-Logo.png" alt="Logo" />
+  </a>
+
+
+  <!-- WhatsApp (top-right) 
+<button
+  id="waBtn"
+  type="button"
+  class="fab wa"
+  aria-label="WhatsApp"
+  title="Escribinos por WhatsApp"
+  data-wa-number="5491168304045">
+  <svg viewBox="0 0 448 512" aria-hidden="true">
+    <path fill="currentColor" d="M380.9 97.1C339 55.2 283.3 32 224.1 32c-114.9 0-208 93.1-208 208 0 36.7 9.6 72.4 27.9 104.1L3.4 480l139.5-39.8c30.1 16.5 64.1 25.2 98.2 25.1h.1c114.9 0 208-93.1 208-208 0-59.3-23.1-115-65-156.9zM224.1 438.7c-27.6 0-54.7-7.3-78.4-21.1l-5.6-3.3-82.7 23.6 23.5-80.6-3.7-5.9C64.5 325 56 297 56 240.1 56 146.5 130.6 72 224.1 72c52.6 0 102 20.5 139.2 57.7 37.2 37.1 57.7 86.6 57.7 139.2 .1 93.6-74.5 169.8-167 169.8zm101.6-123.1c-5.6-2.8-33.1-16.2-38.2-18.1-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18.1-17.5 21.8-3.2 3.7-6.5 4.2-12.1 1.4-5.6-2.8-23.5-8.7-44.7-27.7-16.5-14.7-27.7-32.8-31-38.4-3.2-5.6-.3-8.6 2.4-11.4 2.5-2.5 5.6-6.5 8.4-9.7 2.8-3.2 3.7-5.6 5.6-9.3 1.9-3.7 .9-7-0.5-9.8-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-7-.2-10.8-.2s-9.8 1.4-14.9 7c-5.1 5.6-19.5 19.1-19.5 46.6 0 27.5 20 54.1 22.7 57.8 2.8 3.7 39.4 60.1 95.4 84.2 13.3 5.7 23.6 9.1 31.7 11.7 13.3 4.2 25.4 3.6 35 .2 10.7-3.4 33.1-13.5 37.8-26.5 4.7-13 4.7-24.1 3.3-26.5-.9-1.8-3.7-2.8-7.7-4.6z"/>
+  </svg>
+</button>-->
+
+  <!-- Panel de mensaje WhatsApp 
+<div id="waPanel" class="wa-panel" role="dialog" aria-modal="false" aria-labelledby="wa-title">
+  <header>
+    <div class="title" id="wa-title">WhatsApp</div>
+    <button class="wa-close" aria-label="Cerrar" title="Cerrar">
+      <svg viewBox="0 0 384 512" aria-hidden="true">
+        <path fill="currentColor" d="M231 256l107.5-107.5c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L197.1 222.1 89.5 114.6c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9L163.2 256 55.6 363.5c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l107.6-107.6 107.5 107.5c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L231 256z"/>
+      </svg>
+    </button>
+  </header>
+
+  <textarea class="wa-text" placeholder="Escribí tu mensaje..." maxlength="1000"></textarea>
+
+  <div class="wa-actions">
+    <span class="wa-count">0/1000</span>
+    <button class="wa-send" type="button" title="Enviar por WhatsApp">
+      <svg viewBox="0 0 512 512" aria-hidden="true">
+        <path fill="currentColor" d="M476 3.2L12.5 270.6c-18.2 10.5-13.5 37.7 6.6 41.7L156 340l20.7 148.2c3.3 23.4 33.5 31.9 48.4 14.4l67.1-80.2 118.7 66.6c17.4 9.8 38.9-2.6 38.9-22.6V25.7c0-17.8-18.9-29.1-34.8-22.5z"/>
+      </svg>
+      <span>Enviar</span>
+    </button>
+  </div>
+</div>-->
+
+</body>
+
+</html>
